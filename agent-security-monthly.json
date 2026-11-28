@@ -1,0 +1,469 @@
+{
+ "name": "State of agent skills and MCP servers",
+ "licence": "CDLA-Permissive-2.0",
+ "columns": [
+  {
+   "name": "issue",
+   "type": "string",
+   "unit": "",
+   "definition": "The issue month, YYYY-MM.",
+   "first_issue": "2026-11",
+   "method_version": 1
+  },
+  {
+   "name": "probe_date",
+   "type": "date",
+   "unit": "",
+   "definition": "The day the probe of the MCP Registry hosts started (UTC).",
+   "first_issue": "2026-11",
+   "method_version": 1
+  },
+  {
+   "name": "scanner_version",
+   "type": "string",
+   "unit": "",
+   "definition": "The Spellwarden scanner release every measure of the issue was taken with.",
+   "first_issue": "2026-11",
+   "method_version": 1
+  },
+  {
+   "name": "method_version",
+   "type": "integer",
+   "unit": "",
+   "definition": "The version of the method; a change in method adds new columns.",
+   "first_issue": "2026-11",
+   "method_version": 1
+  },
+  {
+   "name": "registry_active_servers",
+   "type": "integer",
+   "unit": "servers",
+   "definition": "Active servers in the official MCP Registry, latest version of each.",
+   "first_issue": "2026-11",
+   "method_version": 1
+  },
+  {
+   "name": "registry_namespaces",
+   "type": "integer",
+   "unit": "namespaces",
+   "definition": "Registry namespaces that published at least one active server.",
+   "first_issue": "2026-11",
+   "method_version": 1
+  },
+  {
+   "name": "hosts_probed",
+   "type": "integer",
+   "unit": "hosts",
+   "definition": "Distinct HTTPS hosts behind the registry's remote endpoints; one endpoint probed per host.",
+   "first_issue": "2026-11",
+   "method_version": 1
+  },
+  {
+   "name": "mcp_hosts",
+   "type": "integer",
+   "unit": "hosts",
+   "definition": "Hosts that answered as an MCP server or asked for a sign-in (open plus refused).",
+   "first_issue": "2026-11",
+   "method_version": 1
+  },
+  {
+   "name": "open_hosts",
+   "type": "integer",
+   "unit": "hosts",
+   "definition": "MCP hosts that answered tools/list without a sign-in.",
+   "first_issue": "2026-11",
+   "method_version": 1
+  },
+  {
+   "name": "open_share_of_mcp",
+   "type": "number",
+   "unit": "percent",
+   "definition": "open_hosts as a share of mcp_hosts.",
+   "first_issue": "2026-11",
+   "method_version": 1
+  },
+  {
+   "name": "refused_hosts",
+   "type": "integer",
+   "unit": "hosts",
+   "definition": "MCP hosts that answered 401 or 403 to an anonymous client.",
+   "first_issue": "2026-11",
+   "method_version": 1
+  },
+  {
+   "name": "oauth_hosts",
+   "type": "integer",
+   "unit": "hosts",
+   "definition": "Refused hosts that advertise a way for a client to register (CIMD, dynamic registration or enterprise-managed).",
+   "first_issue": "2026-11",
+   "method_version": 1
+  },
+  {
+   "name": "cimd_share_of_oauth",
+   "type": "number",
+   "unit": "percent",
+   "definition": "Share of oauth_hosts that support Client ID Metadata Documents.",
+   "first_issue": "2026-11",
+   "method_version": 1
+  },
+  {
+   "name": "open_with_tools",
+   "type": "integer",
+   "unit": "hosts",
+   "definition": "Open hosts that listed at least one tool.",
+   "first_issue": "2026-11",
+   "method_version": 1
+  },
+  {
+   "name": "open_not_read_only",
+   "type": "integer",
+   "unit": "hosts",
+   "definition": "Open tool lists with at least one tool that does not declare itself read-only.",
+   "first_issue": "2026-11",
+   "method_version": 1
+  },
+  {
+   "name": "tools_destructive",
+   "type": "integer",
+   "unit": "tools",
+   "definition": "Tools in open lists that declare themselves destructive; a floor, as some lists were not read whole.",
+   "first_issue": "2026-11",
+   "method_version": 1
+  },
+  {
+   "name": "instruction_hosts",
+   "type": "integer",
+   "unit": "hosts",
+   "definition": "Hosts where scanner rule SW-MCP-011 flagged instruction-like text in a tool description; a floor.",
+   "first_issue": "2026-11",
+   "method_version": 1
+  },
+  {
+   "name": "instruction_hosts_share_of_open_with_tools",
+   "type": "number",
+   "unit": "percent",
+   "definition": "instruction_hosts as a share of open_with_tools.",
+   "first_issue": "2026-11",
+   "method_version": 1
+  },
+  {
+   "name": "spec_current_hosts",
+   "type": "integer",
+   "unit": "hosts",
+   "definition": "Hosts that report support for MCP revision 2026-07-28.",
+   "first_issue": "2026-11",
+   "method_version": 1
+  },
+  {
+   "name": "spec_current_share",
+   "type": "number",
+   "unit": "percent",
+   "definition": "spec_current_hosts as a share of hosts that reported a protocol version.",
+   "first_issue": "2026-11",
+   "method_version": 1
+  },
+  {
+   "name": "migration_ready_hosts",
+   "type": "integer",
+   "unit": "hosts",
+   "definition": "Hosts on 2026-07-28 that also sign clients in with CIMD and use none of its removed or deprecated features.",
+   "first_issue": "2026-11",
+   "method_version": 1
+  },
+  {
+   "name": "handcheck_sample",
+   "type": "integer",
+   "unit": "hosts",
+   "definition": "Flagged hosts in the labelled random sample.",
+   "first_issue": "2026-11",
+   "method_version": 1
+  },
+  {
+   "name": "handcheck_steering",
+   "type": "integer",
+   "unit": "hosts",
+   "definition": "Sampled flagged hosts whose text only steers the model towards their tools.",
+   "first_issue": "2026-11",
+   "method_version": 1
+  },
+  {
+   "name": "handcheck_serious",
+   "type": "integer",
+   "unit": "hosts",
+   "definition": "Sampled flagged hosts whose text asks the model to hide something, override its instructions or collect data.",
+   "first_issue": "2026-11",
+   "method_version": 1
+  },
+  {
+   "name": "census_sizes_sampled",
+   "type": "integer",
+   "unit": "sizes",
+   "definition": "Distinct file sizes drawn for the skills census.",
+   "first_issue": "2027-01",
+   "method_version": 1
+  },
+  {
+   "name": "census_cells_out_of_frame_share",
+   "type": "number",
+   "unit": "percent",
+   "definition": "Sampled cells left out of the frame as capped or unstable.",
+   "first_issue": "2027-01",
+   "method_version": 1
+  },
+  {
+   "name": "census_files_sampled",
+   "type": "integer",
+   "unit": "files",
+   "definition": "SKILL.md files drawn from the frame.",
+   "first_issue": "2027-01",
+   "method_version": 1
+  },
+  {
+   "name": "census_eligible_skills",
+   "type": "integer",
+   "unit": "skills",
+   "definition": "Drawn files that are skills (exact name, name and description) read and scanned whole.",
+   "first_issue": "2027-01",
+   "method_version": 1
+  },
+  {
+   "name": "census_population_estimate",
+   "type": "integer",
+   "unit": "files",
+   "definition": "Estimated SKILL.md files in the frame; an estimate of the frame only, not of all of GitHub.",
+   "first_issue": "2027-01",
+   "method_version": 1
+  },
+  {
+   "name": "census_population_lo",
+   "type": "integer",
+   "unit": "files",
+   "definition": "Lower end of the 95% interval of census_population_estimate.",
+   "first_issue": "2027-01",
+   "method_version": 1
+  },
+  {
+   "name": "census_population_hi",
+   "type": "integer",
+   "unit": "files",
+   "definition": "Upper end of the 95% interval of census_population_estimate.",
+   "first_issue": "2027-01",
+   "method_version": 1
+  },
+  {
+   "name": "census_high_or_above_share",
+   "type": "number",
+   "unit": "percent",
+   "definition": "Weighted share of eligible skills with a finding at high or above; empty when reported as a bound.",
+   "first_issue": "2027-01",
+   "method_version": 1
+  },
+  {
+   "name": "census_high_or_above_lo",
+   "type": "number",
+   "unit": "percent",
+   "definition": "Lower end of the 95% interval of census_high_or_above_share.",
+   "first_issue": "2027-01",
+   "method_version": 1
+  },
+  {
+   "name": "census_high_or_above_hi",
+   "type": "number",
+   "unit": "percent",
+   "definition": "Upper end of the 95% interval of census_high_or_above_share.",
+   "first_issue": "2027-01",
+   "method_version": 1
+  },
+  {
+   "name": "census_high_or_above_upper",
+   "type": "number",
+   "unit": "percent",
+   "definition": "Upper bound of the share of eligible skills with a finding at high or above, when positives were found in fewer than five sampled sizes.",
+   "first_issue": "2027-01",
+   "method_version": 1
+  },
+  {
+   "name": "census_medium_or_above_share",
+   "type": "number",
+   "unit": "percent",
+   "definition": "Weighted share of eligible skills with a finding at medium or above; empty when reported as a bound.",
+   "first_issue": "2027-01",
+   "method_version": 1
+  },
+  {
+   "name": "census_medium_or_above_lo",
+   "type": "number",
+   "unit": "percent",
+   "definition": "Lower end of the 95% interval of census_medium_or_above_share.",
+   "first_issue": "2027-01",
+   "method_version": 1
+  },
+  {
+   "name": "census_medium_or_above_hi",
+   "type": "number",
+   "unit": "percent",
+   "definition": "Upper end of the 95% interval of census_medium_or_above_share.",
+   "first_issue": "2027-01",
+   "method_version": 1
+  },
+  {
+   "name": "census_medium_or_above_upper",
+   "type": "number",
+   "unit": "percent",
+   "definition": "Upper bound of the share of eligible skills with a finding at medium or above, when positives were found in fewer than five sampled sizes.",
+   "first_issue": "2027-01",
+   "method_version": 1
+  },
+  {
+   "name": "census_malicious_indicator_share",
+   "type": "number",
+   "unit": "percent",
+   "definition": "Weighted share of eligible skills with a malicious indicator; empty when reported as a bound.",
+   "first_issue": "2027-01",
+   "method_version": 1
+  },
+  {
+   "name": "census_malicious_indicator_lo",
+   "type": "number",
+   "unit": "percent",
+   "definition": "Lower end of the 95% interval of census_malicious_indicator_share.",
+   "first_issue": "2027-01",
+   "method_version": 1
+  },
+  {
+   "name": "census_malicious_indicator_hi",
+   "type": "number",
+   "unit": "percent",
+   "definition": "Upper end of the 95% interval of census_malicious_indicator_share.",
+   "first_issue": "2027-01",
+   "method_version": 1
+  },
+  {
+   "name": "census_malicious_indicator_upper",
+   "type": "number",
+   "unit": "percent",
+   "definition": "Upper bound of the share of eligible skills with a malicious indicator, when positives were found in fewer than five sampled sizes.",
+   "first_issue": "2027-01",
+   "method_version": 1
+  },
+  {
+   "name": "census_credential_share",
+   "type": "number",
+   "unit": "percent",
+   "definition": "Weighted share of eligible skills with a hard-coded credential (rule SW-SKL-011); empty when reported as a bound.",
+   "first_issue": "2027-01",
+   "method_version": 1
+  },
+  {
+   "name": "census_credential_lo",
+   "type": "number",
+   "unit": "percent",
+   "definition": "Lower end of the 95% interval of census_credential_share.",
+   "first_issue": "2027-01",
+   "method_version": 1
+  },
+  {
+   "name": "census_credential_hi",
+   "type": "number",
+   "unit": "percent",
+   "definition": "Upper end of the 95% interval of census_credential_share.",
+   "first_issue": "2027-01",
+   "method_version": 1
+  },
+  {
+   "name": "census_credential_upper",
+   "type": "number",
+   "unit": "percent",
+   "definition": "Upper bound of the share of eligible skills with a hard-coded credential (rule SW-SKL-011), when positives were found in fewer than five sampled sizes.",
+   "first_issue": "2027-01",
+   "method_version": 1
+  },
+  {
+   "name": "census_precision_sample",
+   "type": "integer",
+   "unit": "findings",
+   "definition": "High or critical skill findings in the model-checked precision sample.",
+   "first_issue": "2027-01",
+   "method_version": 1
+  },
+  {
+   "name": "census_precision_confirmed",
+   "type": "integer",
+   "unit": "findings",
+   "definition": "Findings of the precision sample that two models confirmed.",
+   "first_issue": "2027-01",
+   "method_version": 1
+  },
+  {
+   "name": "disclosures_sent",
+   "type": "integer",
+   "unit": "reports",
+   "definition": "Findings reported privately to maintainers or the hosting platform before publication.",
+   "first_issue": "2027-01",
+   "method_version": 1
+  },
+  {
+   "name": "disclosures_fixed_by_publication",
+   "type": "integer",
+   "unit": "reports",
+   "definition": "Reported findings no longer present at publication.",
+   "first_issue": "2027-01",
+   "method_version": 1
+  }
+ ],
+ "rows": [
+  {
+   "issue": "2026-11",
+   "probe_date": "2026-11-10",
+   "scanner_version": "1.10.0",
+   "method_version": 1,
+   "registry_active_servers": 59944,
+   "registry_namespaces": 37147,
+   "hosts_probed": 30402,
+   "mcp_hosts": 26548,
+   "open_hosts": 16470,
+   "open_share_of_mcp": 62.039,
+   "refused_hosts": 10078,
+   "oauth_hosts": 8468,
+   "cimd_share_of_oauth": 36.479,
+   "open_with_tools": 16435,
+   "open_not_read_only": 9691,
+   "tools_destructive": 15064,
+   "instruction_hosts": 967,
+   "instruction_hosts_share_of_open_with_tools": 5.884,
+   "spec_current_hosts": 769,
+   "spec_current_share": 5.244,
+   "migration_ready_hosts": 6,
+   "handcheck_sample": 60,
+   "handcheck_steering": 9,
+   "handcheck_serious": 6,
+   "census_sizes_sampled": null,
+   "census_cells_out_of_frame_share": null,
+   "census_files_sampled": null,
+   "census_eligible_skills": null,
+   "census_population_estimate": null,
+   "census_population_lo": null,
+   "census_population_hi": null,
+   "census_high_or_above_share": null,
+   "census_high_or_above_lo": null,
+   "census_high_or_above_hi": null,
+   "census_high_or_above_upper": null,
+   "census_medium_or_above_share": null,
+   "census_medium_or_above_lo": null,
+   "census_medium_or_above_hi": null,
+   "census_medium_or_above_upper": null,
+   "census_malicious_indicator_share": null,
+   "census_malicious_indicator_lo": null,
+   "census_malicious_indicator_hi": null,
+   "census_malicious_indicator_upper": null,
+   "census_credential_share": null,
+   "census_credential_lo": null,
+   "census_credential_hi": null,
+   "census_credential_upper": null,
+   "census_precision_sample": null,
+   "census_precision_confirmed": null,
+   "disclosures_sent": null,
+   "disclosures_fixed_by_publication": null
+  }
+ ]
+}

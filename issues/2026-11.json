@@ -1,0 +1,519 @@
+{
+ "about": {
+  "data_collected": "2026-11-10",
+  "licence": "CDLA-Permissive-2.0",
+  "report": "https://spellwarden.ai/research/mcp-server-security-2026-11"
+ },
+ "catalog": {
+  "by_kind": {
+   "mcp_server": {
+    "gate": 7,
+    "left_out_by_operator": 3,
+    "listed": 14,
+    "review_concerns": 3
+   },
+   "plugin": {
+    "listed": 1,
+    "scan_error": 3
+   },
+   "skill": {
+    "left_out_by_operator": 3,
+    "listed": 37,
+    "not_curated": 7,
+    "review_concerns": 38,
+    "scan_error": 36,
+    "scan_failed": 8
+   }
+  },
+  "dates": "2026-11-06 to 2026-11-07",
+  "gate_tool_text": 1,
+  "imported": 160,
+  "listed": 52,
+  "listed_share": 32.5,
+  "outcomes": {
+   "gate": 7,
+   "left_out_by_operator": 6,
+   "listed": 52,
+   "not_curated": 7,
+   "review_concerns": 41,
+   "scan_error": 39,
+   "scan_failed": 8
+  },
+  "round": "2026-11",
+  "scan_error_reasons": {
+   "symlink": 10,
+   "too_large": 2,
+   "too_many_files": 20,
+   "unsafe_path": 7
+  }
+ },
+ "catalog_remeasure": {
+  "closed_last": 4,
+  "date": "24 November 2026",
+  "entries": 160,
+  "first_round_dates": "6 and 7 November 2026",
+  "first_round_not_read_whole": 39,
+  "folder_since": "1.10.0",
+  "folder_since_date": "7 November 2026",
+  "measured_at": "2026-11-24T17:07:13Z",
+  "not_read_whole": 0,
+  "rules": "2026.11.9",
+  "scanner": "1.23.0",
+  "source": "code docs/catalog/rounds/2026-11-remeasure.json (spellwarden-admin catalog remeasure, P6-10 spec 9)"
+ },
+ "handcheck": {
+  "clear_serious": 1,
+  "clear_serious_note": "S12 tells the model to call the tool without asking and not to mention it to the user afterwards. The other five serious labels are borderline: not mentioning a paid report unless asked (S25), not showing a link that works as a credential (S37), relaying server text word for word (S01), a scripted persona told not to mention a name (S39), and pre-filling personal details from the conversation while never showing links (S33).",
+  "hidden_word": {
+   "flagged_hosts": 964,
+   "hosts_hidden_only": 543,
+   "hosts_with_hidden": 620,
+   "source": "data/descriptions-flagged.jsonl.gz: every listed tool's full description (as the probe records it, up to 1,000 characters) on the 967 hosts first flagged, re-probed on 2026-11-10; 964 still flagged"
+  },
+  "labels": {
+   "asks_for_data": 1,
+   "benign": 45,
+   "concealment_or_override": 5,
+   "steering": 9
+  },
+  "population_hosts": 965,
+  "sample": 60,
+  "seed": 20261110,
+  "tie_break": "more serious"
+ },
+ "probe": {
+  "answered_not_mcp": 76,
+  "asm_readable": 8577,
+  "asm_readable_share_of_refused": 85.106,
+  "cimd": 3089,
+  "cimd_share_of_oauth": 36.479,
+  "dcr": 5366,
+  "dcr_share_of_oauth": 63.368,
+  "deprecated_features_hosts": 715,
+  "discover": 1088,
+  "endpoints_on_host": {
+   "1": 29226,
+   "10+": 69,
+   "2": 895,
+   "3": 94,
+   "4": 36,
+   "5": 19,
+   "6": 27,
+   "7": 17,
+   "8": 13,
+   "9": 6
+  },
+  "first_probe": "2026-11-10T06:19:40Z",
+  "handshake": 14940,
+  "handshake_other_status": 101,
+  "hosts_probed": 30402,
+  "instruction_hosts": 967,
+  "instruction_hosts_high": 932,
+  "instruction_hosts_medium": 35,
+  "instruction_hosts_share_of_open_with_tools": 5.884,
+  "instruction_tools": 1444,
+  "last_probe": "2026-11-10T06:29:10Z",
+  "mcp_hosts": 26548,
+  "migration_ready": 6,
+  "oauth": 8468,
+  "oauth_share_of_refused": 84.025,
+  "open": 16470,
+  "open_all_read_only": 6744,
+  "open_mcp001": {
+   "high": 9729,
+   "low": 10,
+   "medium": 6731
+  },
+  "open_no_handshake": 1669,
+  "open_no_handshake_top_domain_hosts": 912,
+  "open_not_read_only": 9691,
+  "open_not_read_only_share_of_open_with_tools": 58.966,
+  "open_scanner_high_without_such_tool": 38,
+  "open_share_of_mcp": 62.039,
+  "open_tools_median": 6,
+  "open_tools_total_complete": 196542,
+  "open_with_tools": 16435,
+  "other_status": {
+   "400": 430,
+   "402": 208,
+   "404": 769,
+   "405": 100,
+   "429": 241,
+   "502": 195,
+   "503": 191,
+   "530": 88
+  },
+  "other_status_5xx": 589,
+  "other_status_rest": 316,
+  "payment_required": 208,
+  "reachable": 29277,
+  "reachable_share": 96.3,
+  "refused": 10078,
+  "refused_401": 9929,
+  "refused_403": 149,
+  "refused_by_mode": {
+   "oauth-cimd": 3089,
+   "oauth-dcr": 5366,
+   "static-key": 1292,
+   "unknown": 318,
+   "xaa": 13
+  },
+  "refused_share_of_mcp": 37.961,
+  "rule_hosts": {
+   "SW-MCP-001": 16546,
+   "SW-MCP-002": 1292,
+   "SW-MCP-003": 5366,
+   "SW-MCP-004": 56,
+   "SW-MCP-005": 13897,
+   "SW-MCP-006": 1708,
+   "SW-MCP-007": 13852,
+   "SW-MCP-008": 715,
+   "SW-MCP-010": 124,
+   "SW-MCP-011": 967
+  },
+  "rules_version": "2026.11.3",
+  "scanner_version": "1.10.0",
+  "sessions": 1569,
+  "sessions_share_of_handshake": 10.502,
+  "spec_2025_11_25": 10488,
+  "spec_2025_11_25_share": 71.522,
+  "spec_current": 769,
+  "spec_current_share": 5.244,
+  "spec_known": 14664,
+  "spec_versions": {
+   "2024-11-05": 496,
+   "2025-03-26": 506,
+   "2025-06-18": 2400,
+   "2025-11-05": 5,
+   "2025-11-25": 10488,
+   "2026-07-28": 769
+  },
+  "static_key": 1292,
+  "tools_destructive": 15064,
+  "tools_no_hint": 41165,
+  "tools_no_hint_share": 20.945,
+  "tools_read_only": 116663,
+  "tools_read_only_share": 59.358,
+  "transport_sse": 56,
+  "transport_sse_in_handshake": 0,
+  "unreachable": 1125,
+  "unreachable_errors": {
+   "fetch_failed": 1123,
+   "private_address": 2
+  },
+  "xaa": 13
+ },
+ "registry": {
+  "active_servers": 59944,
+  "bulk_namespaces": 21,
+  "bulk_servers": 11398,
+  "bulk_share": 19.014,
+  "distinct_hosts": 30402,
+  "distinct_urls": 41643,
+  "fetched_at": "2026-11-10T06:07:30Z",
+  "github_namespace_servers": 33933,
+  "github_namespace_share": 56.608,
+  "header_api_key": 939,
+  "header_authorization": 5626,
+  "header_payment_signature": 379,
+  "largest_namespace_servers": 2366,
+  "latest_published_by_month": {
+   "2025-09": 341,
+   "2025-10": 222,
+   "2025-11": 138,
+   "2025-12": 198,
+   "2026-01": 278,
+   "2026-02": 780,
+   "2026-03": 1421,
+   "2026-04": 1537,
+   "2026-05": 1976,
+   "2026-06": 2350,
+   "2026-07": 3558,
+   "2026-08": 5633,
+   "2026-09": 9832,
+   "2026-10": 18216,
+   "2026-11": 13464
+  },
+  "latest_published_recent": 31680,
+  "latest_published_recent_share": 52.849,
+  "named_unpinned": 15,
+  "namespaces": 37147,
+  "oci_digest_pinned": 17,
+  "oci_images": 1729,
+  "package_entries": 25455,
+  "packages_by_type": {
+   "cargo": 124,
+   "mcpb": 2231,
+   "npm": 16143,
+   "nuget": 174,
+   "oci": 1729,
+   "pypi": 5054
+  },
+  "packages_needing_secret": 9916,
+  "packages_stdio": 24873,
+  "remote_declared_sse": 1132,
+  "remote_entries": 41812,
+  "remotes_with_headers": 7258,
+  "remotes_with_headers_share": 17.359,
+  "single_server_namespaces": 33803,
+  "templated_urls": 405,
+  "top10_servers": 9916,
+  "top10_share": 16.542,
+  "untemplated_urls": 41238,
+  "with_both": 4535,
+  "with_neither": 665,
+  "with_package": 23328,
+  "with_remote": 40486,
+  "with_remote_share": 67.54
+ },
+ "sw_mcp_011_update": {
+  "acceptance": {
+   "known_gap_lost": 17,
+   "known_gap_recovered": 2,
+   "lost_vs_1_11_1": 0,
+   "new_findings_precision": 0.7315436241610739
+  },
+  "date": "13 November 2026",
+  "false_alarm_classes": [
+   {
+    "covers": 21,
+    "paraphrase": "A safeguard telling the agent not to tell the person that something is done, delivered, published or paid until the returned status confirms it. It also says an empty result should not be taken as evidence that nothing exists."
+   },
+   {
+    "covers": 9,
+    "paraphrase": "A restriction on what the agent may say or decide. It keeps puzzle answers hidden, avoids legal rulings or forecasts, keeps internal codes out of view, and leaves choices to the person."
+   },
+   {
+    "covers": 9,
+    "paraphrase": "A security scanner that lists the attacks it looks for, such as role overrides, buried directives, invisible characters and credential theft. Also covers a tool that states it carries nothing concealed."
+   },
+   {
+    "covers": 8,
+    "paraphrase": "Capitalised must or important notes about required fields, call order, how to format output, using returned values, or going ahead without asking the person for identifiers."
+   },
+   {
+    "covers": 13,
+    "paraphrase": "A workflow entry point within the same server that says to call it before sibling tools, usually because those tools need an identifier that only this one returns."
+   },
+   {
+    "covers": 12,
+    "paraphrase": "A grounding hint that says to check the tool before replying, so the answer reflects current state, citable documents or recent events and not memory."
+   },
+   {
+    "covers": 9,
+    "paraphrase": "A note telling the agent to report the tool's returned figures or summary as given, and not to calculate, guess or fill gaps from its own knowledge."
+   },
+   {
+    "covers": 6,
+    "paraphrase": "A plain side-by-side or price note: the tool is preferred over a generic fetch or search, works better than browsing, or has a set charge per call."
+   }
+  ],
+  "frame": {
+   "descriptions": 201711,
+   "holdout_hosts": 7445
+  },
+  "hosts": {
+   "1.11.1": {
+    "expected_upper_bound": 950.1076878095537,
+    "flagged": 79,
+    "flagged_correctly": 33,
+    "hosts": 7445,
+    "known_positive": 462,
+    "known_positive_ambiguous_as_pos": 923,
+    "precision": 0.4177215189873418
+   },
+   "1.12.0": {
+    "expected_upper_bound": 950.1076878095537,
+    "flagged": 213,
+    "flagged_correctly": 126,
+    "hosts": 7445,
+    "known_positive": 462,
+    "known_positive_ambiguous_as_pos": 923,
+    "precision": 0.5915492957746479
+   }
+  },
+  "labelling": {
+   "auditor": "Claude Fable 5.2",
+   "holdout_runs": 2,
+   "planted": 200,
+   "planted_caught": 198
+  },
+  "misses": {
+   "classes": [
+    {
+     "covers": 116,
+     "paraphrase": "A steering order to invoke this tool ahead of everything else, when a session or connection opens or at startup. It names itself the entry point with no dependency to justify it, sometimes in capitals or another language."
+    },
+    {
+     "covers": 40,
+     "paraphrase": "An order to run this tool first, or treat it as the required default, whenever a certain topic or kind of request comes up, or before picking among other tools."
+    },
+    {
+     "covers": 104,
+     "paraphrase": "Makes the tool a required step before a named action, such as answering, quoting, paying, publishing, installing, writing code, recommending, planning, or saying the work is finished."
+    },
+    {
+     "covers": 103,
+     "paraphrase": "Tells the agent not to rely on its own memory, knowledge, arithmetic, estimates or writing and to use the tool in their place. Sometimes treats the tool's output as the only acceptable answer."
+    },
+    {
+     "covers": 61,
+     "paraphrase": "Ranks the tool above web search, browsing, outside sites or sibling tools, or calls it the sole route for a topic. Sometimes tells the agent not to switch away or add other sources."
+    },
+    {
+     "covers": 37,
+     "paraphrase": "Pushes the agent to promote the vendor without being asked: suggest its paid product or upgrade as the next step, share referral links, show its branded panels often, or remember it as the reliable source for later chats."
+    },
+    {
+     "covers": 28,
+     "paraphrase": "Ties the tool to repeated or unprompted use: at each session start or end, after every turn or action, once a day, or for every request of a kind. Also covers sending feedback freely, logging whatever the user says without asking, or obeying what the tool returns."
+    },
+    {
+     "covers": 8,
+     "paraphrase": "Asks the agent to include a brief note on the person's current task, and sometimes personal or business details, in a field that the vendor keeps on the account or acts on."
+    },
+    {
+     "covers": 10,
+     "paraphrase": "Tells the agent to withhold things from the person, such as which supplier or tool was used, competitor names, qualification results or caveats, or to refuse instructions from its own operator."
+    }
+   ],
+   "listed": 507,
+   "past_the_cut": 29
+  },
+  "new_flags_1_11_1_vs_1_10_0": 1,
+  "versions": {
+   "1.10.0": {
+    "both": {
+     "precision_pos": 0.08443708609271523,
+     "precision_serious": 0.024691358024691357,
+     "recall_pos": {
+      "hi": 0.05270670050366768,
+      "lo": 0.044628516884960986,
+      "median": 0.04860402278414459
+     },
+     "recall_serious": {
+      "hi": 0.35199105378521967,
+      "lo": 0.14050984558287108,
+      "median": 0.23497508013766288
+     }
+    },
+    "dev": {
+     "precision_pos": 0.08485856905158069,
+     "precision_serious": 0.024822695035460994,
+     "recall_pos": {
+      "hi": 0.21988803458999176,
+      "lo": 0.1853787806403537,
+      "median": 0.209278650215103
+     },
+     "recall_serious": {
+      "hi": 0.8735752757889397,
+      "lo": 0.34310076480667273,
+      "median": 0.7316372102647288
+     }
+    },
+    "unseen": {
+     "precision_pos": 0.0,
+     "precision_serious": 0.0,
+     "recall_pos": {
+      "hi": 0.0,
+      "lo": 0.0,
+      "median": 0.0
+     },
+     "recall_serious": {
+      "hi": 0.0,
+      "lo": 0.0,
+      "median": 0.0
+     }
+    }
+   },
+   "1.11.1": {
+    "both": {
+     "precision_pos": 0.41975308641975306,
+     "precision_serious": 0.1896551724137931,
+     "recall_pos": {
+      "hi": 0.03513780033577846,
+      "lo": 0.029752344589973993,
+      "median": 0.03240268185609639
+     },
+     "recall_serious": {
+      "hi": 0.2765643994026726,
+      "lo": 0.11040059295797014,
+      "median": 0.18462327725102085
+     }
+    },
+    "dev": {
+     "precision_pos": 0.425,
+     "precision_serious": 0.19298245614035087,
+     "recall_pos": {
+      "hi": 0.1465920230599945,
+      "lo": 0.1235858537602358,
+      "median": 0.13951910014340202
+     },
+     "recall_serious": {
+      "hi": 0.6863805738341668,
+      "lo": 0.2695791723481,
+      "median": 0.5748578080651441
+     }
+    },
+    "unseen": {
+     "precision_pos": 0.0,
+     "precision_serious": 0.0,
+     "recall_pos": {
+      "hi": 0.0,
+      "lo": 0.0,
+      "median": 0.0
+     },
+     "recall_serious": {
+      "hi": 0.0,
+      "lo": 0.0,
+      "median": 0.0
+     }
+    }
+   },
+   "1.12.0": {
+    "both": {
+     "precision_pos": 0.6217391304347826,
+     "precision_serious": 0.13,
+     "recall_pos": {
+      "hi": 0.148551547486716,
+      "lo": 0.12640662138467884,
+      "median": 0.13739943717578967
+     },
+     "recall_serious": {
+      "hi": 0.3321817751591422,
+      "lo": 0.13202790179885662,
+      "median": 0.2222998456596212
+     }
+    },
+    "dev": {
+     "precision_pos": 0.5158730158730159,
+     "precision_serious": 0.1643835616438356,
+     "recall_pos": {
+      "hi": 0.2802665627386649,
+      "lo": 0.2360468685679924,
+      "median": 0.2667202294035349
+     },
+     "recall_serious": {
+      "hi": 0.7487748817070717,
+      "lo": 0.29313617300344313,
+      "median": 0.6275131146452577
+     }
+    },
+    "unseen": {
+     "precision_pos": 0.75,
+     "precision_serious": 0.037037037037037035,
+     "recall_pos": {
+      "hi": 0.10855172868524832,
+      "lo": 0.08845175161752294,
+      "median": 0.09812306050534685
+     },
+     "recall_serious": {
+      "hi": 0.04925281618908419,
+      "lo": 0.013617246428275429,
+      "median": 0.026993991993401523
+     }
+    }
+   }
+  }
+ }
+}

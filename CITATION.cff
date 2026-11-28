@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+type: dataset
+title: "Agent security data: MCP servers and agent skills, month by month"
+authors:
+  - name: "Spellwarden"
+    website: "https://spellwarden.ai"
+repository-code: "https://github.com/spellwarden-ai/agent-security-data"
+url: "https://spellwarden.ai/docs/research-data"
+license: CDLA-Permissive-2.0
+keywords:
+  - MCP
+  - Model Context Protocol
+  - agent skills
+  - AI agent security
+  - security measurement
+abstract: >-
+  Monthly aggregate measurements of the security of remote MCP servers listed in the official MCP Registry and, from
+  January 2027, of a random sample of agent skills on GitHub, from Spellwarden's monthly research report. One row per
+  issue; no server, skill, repository or person is named.

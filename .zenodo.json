@@ -1,0 +1,10 @@
+{
+  "title": "Agent security data: MCP servers and agent skills, month by month",
+  "upload_type": "dataset",
+  "description": "Monthly aggregate measurements of the security of remote MCP servers listed in the official MCP Registry and, from January 2027, of a random sample of agent skills on GitHub, from Spellwarden's monthly research report. One row per issue; no server, skill, repository or person is named. Report and method: https://spellwarden.ai/docs/research-data",
+  "creators": [{"name": "Spellwarden"}],
+  "license": "cdla-permissive-2.0",
+  "access_right": "open",
+  "keywords": ["MCP", "Model Context Protocol", "agent skills", "AI agent security", "security measurement"],
+  "related_identifiers": [{"identifier": "https://spellwarden.ai/docs/research-data", "relation": "isDocumentedBy", "resource_type": "publication-report"}]
+}
