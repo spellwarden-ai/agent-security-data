@@ -2,6 +2,8 @@
 
 One row per month of public, aggregate measurements of the security of MCP servers and agent skills, from Spellwarden's monthly research report. Licensed under the [Community Data License Agreement, Permissive, Version 2.0](LICENSE) (CDLA-Permissive-2.0).
 
+A copy of each release is on Hugging Face: [spellwarden-ai/agent-security-data](https://huggingface.co/datasets/spellwarden-ai/agent-security-data).
+
 How the data is measured, what each column means and how to cite it: [the research data guide](https://spellwarden.ai/docs/research-data?utm_source=github&utm_medium=referral&utm_campaign=agent-security-data) on spellwarden.ai.
 
 ## Files

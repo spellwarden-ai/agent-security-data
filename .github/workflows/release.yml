@@ -1,6 +1,6 @@
 # One GitHub release per monthly tag (YYYY-MM). Zenodo archives each release as a new version
 # of the dataset under one concept DOI. The research job pushes the tag only after the issue is
-# live on spellwarden.ai.
+# live on spellwarden.ai. The release is then copied to the Hugging Face mirror (secret HF_TOKEN).
 name: release
 on:
   push:
@@ -20,3 +20,23 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: gh release create "$TAG" --verify-tag --title "Issue $TAG" --notes "The $TAG issue of Spellwarden's monthly research data. https://spellwarden.ai/docs/research-data"
+  # Its own job, so "Re-run failed jobs" repeats only the copy, and pip runs without either token.
+  mirror:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the Hugging Face client
+        run: python3 -m pip install --quiet "huggingface_hub==2.8.0"
+      - name: Copy to the Hugging Face mirror
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: python3 .github/mirror_hf.py
