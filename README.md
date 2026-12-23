@@ -23,6 +23,8 @@ Every row carries `issue`, `probe_date`, `scanner_version` and `method_version`.
 - **MCP servers.** Every remote server in the official MCP Registry is probed once a month without credentials: at most nine requests per host, no tool is ever called. The figures say how many answer, how many list their tools without sign-in, what the tool descriptions contain (rule matches of the open-source [Spellwarden scanner](https://github.com/spellwarden-ai/spellwarden-oss), with a model-labelled precision sample beside them) and which protocol versions they speak.
 - **Agent skills** (from January 2027). A random sample of `SKILL.md` files found by GitHub code search, fetched and scanned with the scanner's default rules. Shares come with a 95% interval, or an upper bound when the positives are too few for one. The sample frame is what code search can list; the figures describe that frame, not all of GitHub.
 
+A single report beside the monthly one: [What MCP servers tell your agent, December 2026](https://spellwarden.ai/research/what-mcp-servers-tell-your-agent-2026-12?utm_source=github&utm_medium=referral&utm_campaign=mcp-instructions-2026-12) counts the public MCP servers whose tool descriptions instruct the model that reads them. Its figures have a method of their own and are not a row of this dataset.
+
 ## Limits
 
 - A rule match is not a confirmed problem. The precision sample is always published beside the share.
